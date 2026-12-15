@@ -51,7 +51,7 @@ jupyter notebook notebooks/01_taiwan_eda.ipynb
 3. One-hot ve StandardScaler bir sklearn `Pipeline` içindedir ve **yalnızca train'e fit edilir**.
 4. Tekrar eden satırlar ayrımdan önce atılır; aynı satır hem train'de hem test'te olmaz.
 
-Federe aşamada her istemci (banka) ön işleyiciyi kendi verisiyle fit edecek. Ortak bir ölçekleyici kullanılacaksa bunu grupça karara bağlamamız gerekiyor.
+İlk FedAvg simülasyonunda aynı özellik uzayını sağlamak için ortak ön işleyici yalnızca birleştirilmiş eğitim alt kümesine fit edilmektedir. Gerçek bankalar arası mahremiyet koruyan ön işleme henüz uygulanmamıştır.
 
 ## Referans model sonuçları (merkezi, test kümesi, 5 tohum ortalaması ± std)
 
@@ -85,3 +85,7 @@ def load_clean() -> pd.DataFrame: ...
 
 Sonra `src/common.py` içindeki `split`, `build_preprocessor`, `evaluate` ve `SEEDS` herkes tarafından aynen kullanılır.
 Home Credit ve Give Me Some Credit'te eksik değer olduğu için imputation (doldurma) da `build_preprocessor` içine, yalnızca train'e fit edilecek şekilde eklenmelidir.
+
+## FedAvg ilk çalışan demo
+
+Komutlar ve sınırlılıklar için [FEDAVG_MVP.md](FEDAVG_MVP.md) dosyasına bakın. Ali'nin merkezi sklearn MLP sonuçları PyTorch FedAvg ile eğitim protokolü eşitlenmeden birebir yöntem karşılaştırması sayılamaz.

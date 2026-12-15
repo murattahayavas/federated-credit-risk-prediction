@@ -5,3 +5,5 @@ matplotlib>=3.7
 seaborn>=0.13
 xlrd>=2.0
 jupyter
+torch>=2.2
+pytest>=8.0
